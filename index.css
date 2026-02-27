@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* InboxZen Design System - Minimalist Zen Philosophy */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* InboxZen Zen Minimalist Palette */
+  --primary: #0EA5E9; /* Light blue for actions */
+  --primary-foreground: #F8F9FA; /* Off-white */
+  --sidebar-primary: #10B981; /* Sage green */
+  --sidebar-primary-foreground: #F8F9FA;
+  --chart-1: #10B981; /* Sage green for success states */
+  --chart-2: #0EA5E9; /* Light blue */
+  --chart-3: #64748B; /* Slate for secondary */
+  --chart-4: #E2E8F0; /* Light slate */
+  --chart-5: #1F2937; /* Deep charcoal */
+  --radius: 0.65rem;
+  --background: #F8F9FA; /* Off-white background */
+  --foreground: #1F2937; /* Deep charcoal text */
+  --card: #FFFFFF; /* Pure white cards */
+  --card-foreground: #1F2937;
+  --popover: #FFFFFF;
+  --popover-foreground: #1F2937;
+  --secondary: #E2E8F0; /* Light slate */
+  --secondary-foreground: #475569;
+  --muted: #E2E8F0;
+  --muted-foreground: #64748B;
+  --accent: #10B981; /* Sage green accent */
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #FFFFFF;
+  --ring: #0EA5E9;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1F2937;
+  --sidebar-accent: #10B981;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #0EA5E9;
+}
+
+.dark {
+  --primary: #0EA5E9;
+  --primary-foreground: #1F2937;
+  --sidebar-primary: #10B981;
+  --sidebar-primary-foreground: #F8F9FA;
+  --background: #0F172A;
+  --foreground: #F8F9FA;
+  --card: #1E293B;
+  --card-foreground: #F8F9FA;
+  --popover: #1E293B;
+  --popover-foreground: #F8F9FA;
+  --secondary: #334155;
+  --secondary-foreground: #E2E8F0;
+  --muted: #334155;
+  --muted-foreground: #94A3B8;
+  --accent: #10B981;
+  --accent-foreground: #0F172A;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #334155;
+  --input: #1E293B;
+  --ring: #0EA5E9;
+  --chart-1: #10B981;
+  --chart-2: #0EA5E9;
+  --chart-3: #64748B;
+  --chart-4: #E2E8F0;
+  --chart-5: #F8F9FA;
+  --sidebar: #1E293B;
+  --sidebar-foreground: #F8F9FA;
+  --sidebar-accent: #10B981;
+  --sidebar-accent-foreground: #0F172A;
+  --sidebar-border: #334155;
+  --sidebar-ring: #0EA5E9;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    @apply font-bold tracking-wide;
+  }
+  h1 {
+    @apply text-4xl leading-tight;
+  }
+  h2 {
+    @apply text-3xl leading-snug;
+  }
+  h3 {
+    @apply text-2xl leading-snug;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /* Typography System */
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  /* Zen Design Utilities */
+  .zen-card {
+    @apply bg-card text-card-foreground rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .zen-button-primary {
+    @apply bg-accent text-accent-foreground px-4 py-2 rounded-lg font-medium hover:bg-accent/90 transition-colors duration-200 cursor-pointer;
+  }
+  
+  .zen-button-secondary {
+    @apply bg-secondary text-secondary-foreground px-4 py-2 rounded-lg font-medium hover:bg-secondary/80 transition-colors duration-200 cursor-pointer;
+  }
+  
+  .zen-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-border to-transparent;
+  }
+  
+  .zen-success {
+    @apply text-accent;
+  }
+  
+  .zen-breathing {
+    @apply space-y-8;
+  }
+
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   *
+   * This overrides Tailwind's default container behavior to:
+   * - Auto-center content (mx-auto)
+   * - Add responsive horizontal padding
+   * - Set max-width for large screens
+   *
+   * Usage: <div className="container">...</div>
+   *
+   * For custom widths, use max-w-* utilities directly:
+   * <div className="max-w-6xl mx-auto px-4">...</div>
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* 16px - mobile padding */
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem; /* 32px - desktop padding */
+      padding-right: 2rem;
+      max-width: 1280px; /* Standard content width */
+    }
+  }
+}
